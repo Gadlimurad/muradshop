@@ -145,27 +145,63 @@
     .payment-box h3 { margin: 0 0 10px 0; font-size: 22px; font-weight: 800; color: var(--cream); }
     .payment-box p { color: var(--muted); font-size: 13px; margin-bottom: 20px; line-height: 1.4; }
     
-    /* ИСПРАВЛЕННЫЙ БЛОК С QR-КОДОМ */
+    /* Блок с QR-кодом */
     .qr-container { 
         background: #fff; 
-        padding: 0; /* Убрали отступ */
+        padding: 0; 
         border-radius: 16px; 
-        width: 220px; /* Чуть больше */
+        width: 220px; 
         height: 220px; 
         margin: 0 auto 20px auto; 
         display: flex; 
         justify-content: center; 
         align-items: center; 
-        overflow: hidden; /* Обрезаем лишнее */
+        overflow: hidden; 
     }
     .qr-container img { 
         width: 100%; 
         height: 100%; 
-        object-fit: cover; /* Картинка заполняет всё */
+        object-fit: cover; 
     }
     
+    /* Кнопки в окне оплаты */
     .btn-telegram { display: block; background: #229ED9; color: #fff; text-decoration: none; padding: 14px 20px; border-radius: 14px; font-weight: 600; font-size: 15px; margin-bottom: 15px; transition: background 0.2s; }
     .btn-telegram:active { background: #1a7eb0; }
+    
+    /* НОВАЯ КНОПКА ПРЯМОЙ ССЫЛКИ НА ОПЛАТУ */
+    .btn-pay-link { 
+        display: block; 
+        background: #21A038; /* Зеленый цвет Сбера */
+        color: #fff; 
+        text-decoration: none; 
+        padding: 15px 20px; 
+        border-radius: 14px; 
+        font-weight: 700; 
+        font-size: 16px; 
+        margin-bottom: 15px; 
+        box-shadow: 0 4px 12px rgba(33, 160, 56, 0.3);
+        transition: background 0.2s; 
+    }
+    .btn-pay-link:active { background: #17862a; }
+
+    .divider-text {
+        display: flex;
+        align-items: center;
+        text-align: center;
+        color: var(--muted);
+        font-size: 12px;
+        margin: 15px 0;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+    }
+    .divider-text::before, .divider-text::after {
+        content: '';
+        flex: 1;
+        border-bottom: 1px solid var(--line);
+    }
+    .divider-text::before { margin-right: 10px; }
+    .divider-text::after { margin-left: 10px; }
+
     .btn-close-payment { background: transparent; border: none; color: var(--muted); font-size: 14px; cursor: pointer; padding: 10px; width: 100%; }
     .btn-close-payment:hover { color: var(--cream); }
 
@@ -215,17 +251,27 @@
 <div class="payment-overlay" id="paymentOverlay" onclick="closePayment(event)">
     <div class="payment-box" onclick="event.stopPropagation()">
         <h3>Оплата доступа</h3>
-        <p>Отсканируйте QR-код в приложении банка, чтобы перевести средства.</p>
+        <p>Отсканируйте QR-код в приложении банка ИЛИ нажмите на кнопку ниже для быстрого перехода.</p>
         
+        <!-- QR-код -->
         <div class="qr-container">
-            <!-- ТУТ ВАШ ФАЙЛ QR.jpg -->
             <img src="QR.jpg" alt="QR-код для оплаты СБП">
         </div>
 
+        <!-- Разделитель -->
+        <div class="divider-text">Или</div>
+
+        <!-- ПРЯМАЯ ССЫЛКА НА ОПЛАТУ -->
+        <a href="https://c2c.cbrpay.ru/BS1I007LHVDTTRD39NCOAMIJPTRD6R9J" target="_blank" class="btn-pay-link">
+            💳 Перейти к оплате (СБП)
+        </a>
+
         <p style="font-size: 11px; margin-bottom: 15px;">После оплаты напишите мне, чтобы я выдал вам доступ.</p>
+        
         <a href="https://t.me/muradxxx" target="_blank" class="btn-telegram">
             Написать в Telegram (Я оплатил)
         </a>
+        
         <button class="btn-close-payment" onclick="closePayment()">Закрыть</button>
     </div>
 </div>

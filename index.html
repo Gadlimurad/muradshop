@@ -137,6 +137,7 @@
     .app-name { color: var(--cream); font-size: 15px; font-weight: 650; }
     .footer-note { margin: 17px 4px 0; text-align: center; color: #8f7b69; font-size: 10px; letter-spacing: .17em; text-transform: uppercase; }
     
+    /* --- ОКНО ОПЛАТЫ --- */
     .payment-overlay { position: fixed; inset: 0; background: rgba(5,4,4,.85); backdrop-filter: blur(9px); display: none; justify-content: center; align-items: center; z-index: 200; padding: 20px; }
     .payment-overlay.active { display: flex; }
     .payment-box { width: 100%; max-width: 350px; background: linear-gradient(145deg, #261c16, #120f0d); border-radius: 24px; padding: 30px 20px; text-align: center; border: 1px solid var(--line); box-shadow: var(--shadow); animation: popIn 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
@@ -144,8 +145,24 @@
     .payment-box h3 { margin: 0 0 10px 0; font-size: 22px; font-weight: 800; color: var(--cream); }
     .payment-box p { color: var(--muted); font-size: 13px; margin-bottom: 20px; line-height: 1.4; }
     
-    .qr-container { background: #fff; padding: 10px; border-radius: 16px; width: 200px; height: 200px; margin: 0 auto 20px auto; display: flex; justify-content: center; align-items: center; }
-    .qr-container img { width: 100%; height: 100%; object-fit: contain; }
+    /* ИСПРАВЛЕННЫЙ БЛОК С QR-КОДОМ */
+    .qr-container { 
+        background: #fff; 
+        padding: 0; /* Убрали отступ */
+        border-radius: 16px; 
+        width: 220px; /* Чуть больше */
+        height: 220px; 
+        margin: 0 auto 20px auto; 
+        display: flex; 
+        justify-content: center; 
+        align-items: center; 
+        overflow: hidden; /* Обрезаем лишнее */
+    }
+    .qr-container img { 
+        width: 100%; 
+        height: 100%; 
+        object-fit: cover; /* Картинка заполняет всё */
+    }
     
     .btn-telegram { display: block; background: #229ED9; color: #fff; text-decoration: none; padding: 14px 20px; border-radius: 14px; font-weight: 600; font-size: 15px; margin-bottom: 15px; transition: background 0.2s; }
     .btn-telegram:active { background: #1a7eb0; }
@@ -201,7 +218,7 @@
         <p>Отсканируйте QR-код в приложении банка, чтобы перевести средства.</p>
         
         <div class="qr-container">
-            <!-- ЗДЕСЬ ИСПРАВЛЕНО НА QR.jpg -->
+            <!-- ТУТ ВАШ ФАЙЛ QR.jpg -->
             <img src="QR.jpg" alt="QR-код для оплаты СБП">
         </div>
 
